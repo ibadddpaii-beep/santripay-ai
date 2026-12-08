@@ -1,0 +1,1018 @@
+/* =========================================================
+   SantriPay AI — Stylesheet Murni (Tanpa Framework)
+   Mendukung background pondok.jpg, tema terang/gelap via variabel CSS,
+   sidebar responsif, widget chat pojok kanan bawah, dan mode cetak kwitansi.
+   ========================================================= */
+
+/* Variabel warna tema terang (default putih) */
+:root,
+html[data-tema="terang"] {
+  --warna-primer: #0f766e;
+  --warna-primer-gelap: #115e59;
+  --warna-primer-lembut: #ccfbf1;
+  --warna-aksen: #059669;
+  --warna-aksen-hover: #047857;
+  --warna-latar: #f1f5f9;
+  --warna-latar-sekunder: #f8fafc;
+  --warna-kartu: #ffffff;
+  --warna-teks: #0f172a;
+  --warna-teks-sekunder: #475569;
+  --warna-batas: #e2e8f0;
+  --warna-input-latar: #ffffff;
+  --warna-input-batas: #cbd5e1;
+  --warna-kode-latar: #f1f5f9;
+  --warna-pesan-pengguna: #0f766e;
+  --warna-teks-pengguna: #ffffff;
+  --warna-pesan-ai: #f8fafc;
+  --warna-peringatan-latar: #fffbeb;
+  --warna-peringatan-batas: #f59e0b;
+  --warna-peringatan-teks: #92400e;
+  --warna-error-latar: #fef2f2;
+  --warna-error-batas: #ef4444;
+  --warna-error-teks: #991b1b;
+  --warna-konfirmasi-latar: #ecfdf5;
+  --warna-konfirmasi-batas: #10b981;
+  --warna-konfirmasi-teks: #065f46;
+  --warna-konfirmasi-label: #047857;
+  --warna-konfirmasi-nilai: #064e3b;
+  --warna-overlay-foto: rgba(15, 23, 42, 0.56);
+  --bayangan-kartu: 0 12px 32px rgba(15, 23, 42, 0.22);
+  --radius-utama: 16px;
+  --radius-kecil: 10px;
+}
+
+/* Variabel warna tema gelap (berganti langsung tanpa reload) */
+html[data-tema="gelap"] {
+  --warna-primer: #14b8a6;
+  --warna-primer-gelap: #0d9488;
+  --warna-primer-lembut: rgba(20, 184, 166, 0.18);
+  --warna-aksen: #10b981;
+  --warna-aksen-hover: #059669;
+  --warna-latar: #020617;
+  --warna-latar-sekunder: #1e293b;
+  --warna-kartu: #0f172a;
+  --warna-teks: #f1f5f9;
+  --warna-teks-sekunder: #94a3b8;
+  --warna-batas: #334155;
+  --warna-input-latar: #1e293b;
+  --warna-input-batas: #475569;
+  --warna-kode-latar: #334155;
+  --warna-pesan-pengguna: #0f766e;
+  --warna-teks-pengguna: #ffffff;
+  --warna-pesan-ai: #1e293b;
+  --warna-peringatan-latar: rgba(245, 158, 11, 0.16);
+  --warna-peringatan-batas: #f59e0b;
+  --warna-peringatan-teks: #fde68a;
+  --warna-error-latar: rgba(239, 68, 68, 0.16);
+  --warna-error-batas: #f87171;
+  --warna-error-teks: #fecaca;
+  --warna-konfirmasi-latar: rgba(16, 185, 129, 0.16);
+  --warna-konfirmasi-batas: #10b981;
+  --warna-konfirmasi-teks: #d1fae5;
+  --warna-konfirmasi-label: #6ee7b7;
+  --warna-konfirmasi-nilai: #ecfdf5;
+  --warna-overlay-foto: rgba(2, 6, 23, 0.76);
+  --bayangan-kartu: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Reset dasar agar tata letak konsisten */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--warna-latar);
+  background-image: url("pondok.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--warna-teks);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Lapisan gelap semi-transparan di atas foto agar teks tetap jelas terbaca */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--warna-overlay-foto);
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Utilitas aksesibilitas */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Pengaturan ikon bulan dan matahari berdasarkan tema aktif */
+.icon-moon {
+  display: inline-flex;
+}
+
+.icon-sun {
+  display: none;
+}
+
+html[data-tema="gelap"] .icon-moon {
+  display: none;
+}
+
+html[data-tema="gelap"] .icon-sun {
+  display: inline-flex;
+}
+
+/* ---------------------------------------------------------
+   TATA LETAK UTAMA (SIDEBAR + SAMBUTAN TENGAH)
+   --------------------------------------------------------- */
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar di sisi kiri pada layar lebar */
+.sidebar {
+  width: 276px;
+  flex-shrink: 0;
+  background-color: var(--warna-kartu);
+  color: var(--warna-teks);
+  border-right: 1px solid var(--warna-batas);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #115e59, #059669);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sidebar-tagline {
+  font-size: 0.78rem;
+  color: var(--warna-teks-sekunder);
+  margin-top: 2px;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--warna-batas);
+}
+
+.sidebar-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--warna-teks-sekunder);
+}
+
+.sidebar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-kecil);
+  border: 1px solid var(--warna-batas);
+  background-color: var(--warna-latar-sekunder);
+  color: var(--warna-teks);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.sidebar-btn:hover {
+  border-color: var(--warna-primer);
+}
+
+.sidebar-btn-primary {
+  background-color: var(--warna-primer);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.sidebar-btn-primary:hover {
+  background-color: var(--warna-primer-gelap);
+  border-color: transparent;
+}
+
+.sidebar-btn-whatsapp {
+  background-color: #16a34a;
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.sidebar-btn-whatsapp:hover {
+  background-color: #15803d;
+  border-color: transparent;
+}
+
+.sidebar-note {
+  margin-top: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--warna-teks-sekunder);
+  background-color: var(--warna-latar-sekunder);
+  border: 1px solid var(--warna-batas);
+  border-radius: var(--radius-kecil);
+  padding: 12px;
+}
+
+/* Area tengah halaman utama (judul dan sambutan) */
+.hero-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px 96px;
+}
+
+.hero-content {
+  max-width: 580px;
+  text-align: center;
+  color: #ffffff;
+  background-color: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 32px 30px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.hero-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.hero-welcome {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------------------------------------------------------
+   TOMBOL BULAT POJOK KANAN BAWAH & JENDELA CHAT MENGAMBANG
+   --------------------------------------------------------- */
+
+.chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--warna-aksen);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.4);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.chat-launcher:hover {
+  background-color: var(--warna-aksen-hover);
+  transform: translateY(-2px);
+}
+
+.chat-launcher[hidden] {
+  display: none;
+}
+
+/* Jendela chat mengambang di pojok kanan bawah */
+.chat-window {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 380px;
+  height: 520px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  background-color: var(--warna-kartu);
+  color: var(--warna-teks);
+  border: 1px solid var(--warna-batas);
+  border-radius: var(--radius-utama);
+  box-shadow: var(--bayangan-kartu);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.chat-window[hidden] {
+  display: none;
+}
+
+/* Header jendela chat */
+.chat-window-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #115e59, #0f766e);
+  color: #ffffff;
+}
+
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #34d399;
+  flex-shrink: 0;
+}
+
+.chat-window-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.chat-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.chat-reset-btn {
+  font-size: 0.76rem;
+}
+
+/* Kolom input API key di dalam jendela chat */
+.api-key-bar {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  background-color: var(--warna-latar-sekunder);
+  border-bottom: 1px solid var(--warna-batas);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.api-key-bar[hidden] {
+  display: none;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--warna-teks);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.label-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.input-with-action {
+  display: flex;
+  gap: 6px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  color: var(--warna-teks);
+  background-color: var(--warna-input-latar);
+  border: 1px solid var(--warna-input-batas);
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--warna-primer);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+}
+
+.form-hint {
+  font-size: 0.72rem;
+  color: var(--warna-teks-sekunder);
+}
+
+.form-hint code {
+  background-color: var(--warna-kode-latar);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+}
+
+.form-warning {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--warna-peringatan-teks);
+  background-color: var(--warna-peringatan-latar);
+  border: 1px solid var(--warna-peringatan-batas);
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+
+.form-warning[hidden] {
+  display: none;
+}
+
+/* Tombol umum */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--warna-primer);
+  border: none;
+  border-radius: var(--radius-kecil);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  flex-shrink: 0;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--warna-primer-gelap);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--warna-teks);
+  background-color: var(--warna-kartu);
+  border: 1px solid var(--warna-input-batas);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Area riwayat pesan di dalam jendela chat */
+.chat-history {
+  flex: 1;
+  min-height: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  background-color: var(--warna-kartu);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+  gap: 3px;
+}
+
+.message-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message-ai,
+.message-error,
+.message-warning {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--warna-teks-sekunder);
+  padding: 0 3px;
+}
+
+.message-bubble {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.message-user .message-bubble {
+  background-color: var(--warna-pesan-pengguna);
+  color: var(--warna-teks-pengguna);
+  border-bottom-right-radius: 4px;
+}
+
+.message-ai .message-bubble {
+  background-color: var(--warna-pesan-ai);
+  color: var(--warna-teks);
+  border: 1px solid var(--warna-batas);
+  border-bottom-left-radius: 4px;
+}
+
+.message-bubble p + p {
+  margin-top: 6px;
+}
+
+.message-error .message-bubble {
+  background-color: var(--warna-error-latar);
+  color: var(--warna-error-teks);
+  border: 1px solid var(--warna-error-batas);
+  border-bottom-left-radius: 4px;
+}
+
+.message-warning .message-bubble {
+  background-color: var(--warna-peringatan-latar);
+  color: var(--warna-peringatan-teks);
+  border: 1px solid var(--warna-peringatan-batas);
+  border-bottom-left-radius: 4px;
+}
+
+/* Kartu konfirmasi pencatatan pembayaran */
+.payment-card {
+  margin-top: 6px;
+  width: 100%;
+  background-color: var(--warna-konfirmasi-latar);
+  border: 1px solid var(--warna-konfirmasi-batas);
+  border-left: 4px solid var(--warna-aksen);
+  border-radius: var(--radius-kecil);
+  padding: 11px 12px;
+  color: var(--warna-konfirmasi-teks);
+}
+
+.payment-card-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+
+.payment-card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: var(--warna-aksen);
+  color: #ffffff;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+.payment-card-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.payment-card-label {
+  color: var(--warna-konfirmasi-label);
+  font-weight: 500;
+}
+
+.payment-card-value {
+  font-weight: 700;
+  color: var(--warna-konfirmasi-nilai);
+}
+
+.payment-card-note {
+  margin-top: 7px;
+  font-size: 0.72rem;
+  color: var(--warna-konfirmasi-label);
+}
+
+.btn-print-receipt {
+  margin-top: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--warna-konfirmasi-batas);
+  background-color: var(--warna-aksen);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.btn-print-receipt:hover {
+  background-color: var(--warna-aksen-hover);
+}
+
+/* Contoh tombol pertanyaan cepat */
+.quick-prompts {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  background-color: var(--warna-latar-sekunder);
+  border-top: 1px solid var(--warna-batas);
+}
+
+.quick-prompts-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--warna-teks-sekunder);
+  flex-shrink: 0;
+}
+
+.prompt-chip {
+  font-size: 0.74rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--warna-input-batas);
+  background-color: var(--warna-kartu);
+  color: var(--warna-teks);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.prompt-chip:hover {
+  border-color: var(--warna-primer);
+  background-color: var(--warna-primer-lembut);
+}
+
+/* Indikator sedang mengetik */
+.typing-indicator {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  color: var(--warna-teks-sekunder);
+  background-color: var(--warna-latar-sekunder);
+  border-top: 1px solid var(--warna-batas);
+}
+
+.typing-indicator[hidden] {
+  display: none;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--warna-primer);
+  animation: animasi-mengetik 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes animasi-mengetik {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Area formulir kirim pesan */
+.chat-input-area {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--warna-kartu);
+  border-top: 1px solid var(--warna-batas);
+  align-items: flex-end;
+}
+
+.chat-textarea {
+  flex: 1;
+  resize: none;
+  min-height: 44px;
+  max-height: 110px;
+  padding: 10px 11px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: var(--warna-teks);
+  background-color: var(--warna-input-latar);
+  border: 1px solid var(--warna-input-batas);
+  border-radius: var(--radius-kecil);
+  line-height: 1.4;
+}
+
+.chat-textarea:focus {
+  outline: none;
+  border-color: var(--warna-primer);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+}
+
+/* Area kwitansi khusus print disembunyikan saat tampilan layar normal */
+.print-receipt-area {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIF LAYAR DI BAWAH 720PX
+   --------------------------------------------------------- */
+
+@media (max-width: 719px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  /* Sidebar berubah menjadi bilah atas yang ringkas agar tidak memakan layar */
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--warna-batas);
+    padding: 10px 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+    border-radius: 9px;
+  }
+
+  .sidebar-title {
+    font-size: 0.98rem;
+  }
+
+  .sidebar-tagline,
+  .sidebar-section-title,
+  .sidebar-note,
+  .sidebar-btn-label {
+    display: none;
+  }
+
+  .sidebar-actions {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .sidebar-contact {
+    padding-top: 0;
+    border-top: none;
+    flex-direction: row;
+  }
+
+  .sidebar-btn {
+    width: auto;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .hero-stage {
+    padding: 20px 14px 88px;
+  }
+
+  .hero-content {
+    padding: 22px 18px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-welcome {
+    font-size: 0.94rem;
+  }
+
+  .chat-launcher {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 16px;
+    font-size: 0.9rem;
+  }
+
+  /* Jendela chat memenuhi layar penuh di bawah 720px */
+  .chat-window {
+    inset: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   MODE CETAK (@media print) — HANYA KWITANSI YANG TERCETAK
+   --------------------------------------------------------- */
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    min-height: auto !important;
+  }
+
+  .bg-overlay,
+  .app-shell,
+  .chat-launcher,
+  .chat-window,
+  button {
+    display: none !important;
+  }
+
+  .print-receipt-area {
+    display: block !important;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #000000;
+  }
+
+  .receipt-box {
+    max-width: 460px;
+    margin: 0 auto;
+    border: 1.5px solid #111827;
+    border-radius: 8px;
+    padding: 20px 24px;
+    background-color: #ffffff;
+  }
+
+  .receipt-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #000000;
+  }
+
+  .receipt-subtitle {
+    font-size: 0.85rem;
+    color: #374151;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed #6b7280;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    font-size: 0.95rem;
+  }
+
+  .receipt-label {
+    color: #374151;
+  }
+
+  .receipt-value {
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .receipt-disclaimer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed #6b7280;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: #4b5563;
+    text-align: center;
+  }
+}

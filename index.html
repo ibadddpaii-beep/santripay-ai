@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="terang">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SantriPay AI — Asisten Keuangan Pesantren</title>
+  <!-- Menghubungkan stylesheet lokal tanpa framework eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Lapisan gelap semi-transparan di atas foto latar pondok -->
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Tata letak utama: sidebar kiri (atas di layar kecil) dan konten sambutan di tengah -->
+  <div class="app-shell">
+    <!-- Sidebar informasi dan navigasi SantriPay AI -->
+    <aside class="sidebar" aria-label="Menu Samping SantriPay AI">
+      <div class="sidebar-brand">
+        <div class="brand-badge" aria-hidden="true">SP</div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-title">SantriPay AI</span>
+          <span class="sidebar-tagline">Asisten Keuangan Pesantren</span>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" id="sidebar-open-chat-btn" class="sidebar-btn sidebar-btn-primary">
+          Buka Chat
+        </button>
+
+        <button
+          type="button"
+          id="sidebar-theme-btn"
+          class="sidebar-btn sidebar-btn-theme"
+          aria-pressed="false"
+          title="Ubah ke tema gelap"
+        >
+          <!-- Ikon bulan saat tema terang (klik untuk tema gelap) -->
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Ikon matahari saat tema gelap (klik untuk tema terang) -->
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="sidebar-btn-label">Tema Gelap / Terang</span>
+        </button>
+      </div>
+
+      <div class="sidebar-contact">
+        <h2 class="sidebar-section-title">Kontak admin</h2>
+        <a
+          id="whatsapp-btn"
+          class="sidebar-btn sidebar-btn-whatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Hubungi via WhatsApp
+        </a>
+      </div>
+
+      <p class="sidebar-note">
+        Aplikasi web statis tanpa database dan tanpa backend. Percakapan dan konfirmasi tidak disimpan permanen.
+      </p>
+    </aside>
+
+    <!-- Halaman utama: hanya menampilkan judul dan sambutan di tengah -->
+    <main class="hero-stage" aria-label="Halaman Utama SantriPay AI">
+      <div class="hero-content">
+        <h1 class="hero-title">SantriPay AI</h1>
+        <p class="hero-welcome">
+          Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di asisten keuangan pesantren untuk layanan informasi pembayaran SPP (syahriah) dan uang saku santri.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Tombol bulat hijau di pojok kanan bawah untuk membuka jendela chat -->
+  <button
+    type="button"
+    id="chat-launcher-btn"
+    class="chat-launcher"
+    aria-label="Buka jendela chat SantriPay"
+    aria-expanded="false"
+    aria-controls="chat-window"
+  >
+    <svg class="chat-launcher-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>SantriPay</span>
+  </button>
+
+  <!-- Jendela chat mengambang di pojok kanan bawah (memenuhi layar di bawah 720px) -->
+  <section
+    id="chat-window"
+    class="chat-window"
+    role="dialog"
+    aria-label="Jendela Percakapan SantriPay AI"
+    hidden
+  >
+    <!-- Header jendela chat berisi judul, tombol reset, tombol tema, dan tombol tutup -->
+    <header class="chat-window-header">
+      <div class="chat-header-info">
+        <span class="status-dot" aria-hidden="true"></span>
+        <h2 class="chat-window-title">SantriPay AI</h2>
+      </div>
+      <div class="chat-header-actions">
+        <button
+          type="button"
+          id="reset-chat-btn"
+          class="chat-icon-btn chat-reset-btn"
+          title="Bersihkan riwayat chat di layar"
+          aria-label="Bersihkan riwayat chat"
+        >
+          Reset
+        </button>
+        <button
+          type="button"
+          id="chat-theme-btn"
+          class="chat-icon-btn"
+          title="Ubah ke tema gelap"
+          aria-label="Ubah tema gelap atau terang"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="close-chat-btn"
+          class="chat-icon-btn"
+          title="Tutup jendela chat"
+          aria-label="Tutup jendela chat"
+        >
+          ✕
+        </button>
+      </div>
+    </header>
+
+    <!-- Kolom input API key bertipe password (disembunyikan otomatis jika config.js sudah diisi) -->
+    <div id="api-key-group" class="api-key-bar">
+      <label for="api-key-input" class="form-label">
+        API Key OpenRouter <span class="label-badge">Wajib</span>
+      </label>
+      <div class="input-with-action">
+        <input
+          type="password"
+          id="api-key-input"
+          class="form-control"
+          placeholder="Masukkan key diawali sk-or-v1-..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="api-key-hint api-key-warning"
+        >
+        <button
+          type="button"
+          id="toggle-key-btn"
+          class="btn-secondary"
+          aria-label="Tampilkan atau sembunyikan API Key"
+          aria-pressed="false"
+        >
+          Lihat
+        </button>
+      </div>
+      <p id="api-key-hint" class="form-hint">
+        Format diawali <code>sk-or-v1-</code>. Key hanya disimpan di memori sesi ini (tidak ke <code>localStorage</code>).
+      </p>
+      <p id="api-key-warning" class="form-warning" role="alert" hidden></p>
+    </div>
+
+    <!-- Area riwayat pesan pengguna dan balasan AI -->
+    <div
+      id="chat-history"
+      class="chat-history"
+      role="log"
+      aria-live="polite"
+      aria-label="Riwayat percakapan"
+    >
+      <div class="message message-ai">
+        <div class="message-meta">SantriPay AI</div>
+        <div class="message-bubble">
+          <p>
+            Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di layanan
+            <strong>SantriPay AI</strong>. Saya siap membantu menjawab informasi seputar
+            pembayaran <strong>SPP (syahriah)</strong> dan <strong>uang saku santri</strong>,
+            serta membantu merapikan konfirmasi pencatatan pembayaran Anda.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contoh pertanyaan cepat untuk memudahkan pengguna -->
+    <div class="quick-prompts" aria-label="Contoh pertanyaan cepat">
+      <span class="quick-prompts-label">Contoh:</span>
+      <button
+        type="button"
+        class="prompt-chip"
+        data-prompt="Assalamualaikum, berapa rincian pembayaran SPP bulanan santri?"
+      >
+        Info SPP Bulanan
+      </button>
+      <button
+        type="button"
+        class="prompt-chip"
+        data-prompt="Catat pembayaran SPP atas nama Ahmad Fauzi sebesar 250000"
+      >
+        Catat SPP Ahmad Fauzi
+      </button>
+      <button
+        type="button"
+        class="prompt-chip"
+        data-prompt="Tolong catat titipan uang saku untuk Siti Aminah sejumlah 150000"
+      >
+        Catat Uang Saku
+      </button>
+    </div>
+
+    <!-- Indikator sedang mengetik saat menunggu balasan OpenRouter -->
+    <div id="typing-indicator" class="typing-indicator" aria-live="polite" hidden>
+      <span class="typing-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span>SantriPay sedang mengetik...</span>
+    </div>
+
+    <!-- Formulir input pesan pengguna dan tombol Kirim -->
+    <form id="chat-form" class="chat-input-area" novalidate>
+      <label for="user-input" class="sr-only">Tulis pertanyaan atau data pembayaran</label>
+      <textarea
+        id="user-input"
+        class="chat-textarea"
+        rows="1"
+        placeholder="Tulis pertanyaan SPP atau uang saku..."
+      ></textarea>
+      <button type="submit" id="send-btn" class="btn-primary">
+        Kirim
+      </button>
+    </form>
+  </section>
+
+  <!-- Area khusus untuk mencetak kwitansi lewat window.print() (tersembunyi di layar biasa) -->
+  <div id="print-receipt-area" class="print-receipt-area" aria-hidden="true"></div>
+
+  <!-- Memuat konfigurasi lokal opsional sebelum logika aplikasi -->
+  <script src="config.js"></script>
+  <!-- Memuat logika aplikasi di akhir dokumen agar elemen DOM siap -->
+  <script src="app.js"></script>
+</body>
+</html>

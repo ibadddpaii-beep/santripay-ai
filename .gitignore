@@ -1,0 +1,10 @@
+# Berkas sensitif dan variabel lingkungan lokal
+.env
+.env.*
+!.env.example
+
+# Konfigurasi lokal API key untuk browser
+config.js
+
+# Dependensi Node.js (jika ada perkakas tambahan di lingkungan lokal)
+node_modules
