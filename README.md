@@ -121,17 +121,16 @@ SantriPay AI sengaja dirancang **tanpa sistem login** karena aplikasi ini bersif
 
 ### Screenshot Aplikasi
 
-> **Placeholder Screenshot:** Ganti tautan di bawah ini dengan tangkapan layar aplikasi saat sudah dijalankan.
-
-![Placeholder Screenshot SantriPay AI](./docs/screenshot-santripay.png)
+![Halaman awal](screenshot-1.png)
+![Chat dan pencatatan](screenshot-2.png)
+![Kartu konfirmasi](screenshot-3.png)
+![Tema gelap](screenshot-4.png)
+![Cetak kwitansi](screenshot-5.png)
+![Tampilan tambahan](screenshot-6.png)
 
 ### Video Demo
 
-> **Placeholder Video Demo:** Tambahkan tautan video demo atau file rekaman demo aplikasi di bagian ini.
-
-- Tautan Video Demo: `[Tambahkan link video demo di sini](https://contoh-tautan-video-demo.com)`
-
----
+[Tonton video demo](video-demo.mp4)
 
 ## Catatan Keamanan
 
